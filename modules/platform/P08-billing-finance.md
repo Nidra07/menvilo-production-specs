@@ -1,0 +1,8 @@
+# P08 — Billing & Finance (platform business)
+
+**Scope status:** CURRENT PLATFORM OWNER IMPLEMENTATION OR VERIFY EXISTING. Read AGENTS.md, docs/00-SCOPE.md, docs/06-TESTING.md. Do not create a duplicate page if existing. Read only current module and dependency contract.
+- Subscription invoice/receipt ledger, agreed plan/add-on amounts, discounts if authorized, GST fields only if configured, payment/reference/date/method/status, pending/paid/failed/refunded, filters/search and exports. Manual payment entry/verification by authorized platform owner with reference, reason, time, and immutable audit; no fake success. Integrate the approved recurring subscription adapter in sandbox according to P16; use signed webhook and reconciliation. No live gateway enablement or provider onboarding in this task. Refund/credit/adjustment states tied to original invoice with authorization, amount and history; never edit a paid invoice's original total. Platform operating expenses create/edit/void with category/date/amount/notes and audit; period dashboard receipts minus expenses, excluding separate restaurant diner funds.
+- Restaurant merchant integrations are distinct from platform subscription billing: Razorpay, Paytm, Cashfree, PhonePe, approved Google Pay/UPI bank/PSP verification only if already supported; no Stripe; show configuration/health/masked identifiers; never expose raw keys or falsely confirm payment from screenshot/client success. No actual charges.
+- Gate: synthetic purchase, invoice/receipt/failed/duplicate event, authorized manual confirmation, unauthorized denial, refund/adjustment and expense math; no live payment call.
+
+Record actual test commands, fixes and PASS/BLOCKED in docs/10-IMPLEMENTATION-LOG.md.
