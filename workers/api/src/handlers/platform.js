@@ -132,6 +132,7 @@ export function registerPlatformBaseRoutes(r) {
        ORDER BY s.current_period_end ASC`,
       addDays(nowIso, -Number(settings.billing_grace_days || 0)), nowIso
     );
+
     const payments = db.all("SELECT method, amount_paise, paid_at FROM payments WHERE status = 'confirmed' AND paid_at >= ? AND paid_at <= ?", from, to);
     let collected = 0; let autopayCollected = 0; let manualCollected = 0;
     for (const p of payments) {
