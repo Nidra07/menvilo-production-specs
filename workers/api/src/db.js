@@ -273,7 +273,7 @@ export function seedDatabase(db, { now = new Date().toISOString(), env = process
     );
   }
 
-  if (demo) seedDemoTenant(db, now);
+  if (demo && env.MENVILO_DISABLE_DEMO !== '1') seedDemoTenant(db, now);
 
   // One-time job definitions are created lazily; queue health reads the jobs table.
   return db;
