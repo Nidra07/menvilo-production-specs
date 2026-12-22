@@ -520,7 +520,7 @@ export function registerPlatformOps(helpers) {
       csv = toCsv(['id', 'restaurant_name', 'plan_code', 'status', 'accepted_amount_paise', 'interval_months', 'provider', 'authorized_at', 'activated_at', 'cancelled_at', 'cancel_reason', 'created_at'], rows);
     } else {
       const rows = db.all(`SELECT ta.id, r.name AS restaurant_name, ta.addon_code, ta.feature_key, ta.status, ta.trial_started_at, ta.trial_ends_at, ta.decision, ta.decided_at FROM tenant_addons ta JOIN restaurants r ON r.id = ta.restaurant_id WHERE r.is_demo = 0 ORDER BY ta.created_at DESC`);
-      csv = toCsv(['id', 'restaurant_name', 'addon_code', 'feature_key', 'status', 'trial_ends_at', 'decision', 'decided_at'], rows);
+      csv = toCsv(['id', 'restaurant_name', 'addon_code', 'feature_key', 'status', 'trial_started_at', 'trial_ends_at', 'decision', 'decided_at'], rows);
     }
     platformAudit(ctx, { action: 'report.exported', resourceType: 'export', reason: `type=${type}` });
     ctx.raw(200, csv, 'text/csv; charset=utf-8', { 'content-disposition': `attachment; filename="${filename}"` });
