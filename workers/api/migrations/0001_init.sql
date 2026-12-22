@@ -100,7 +100,10 @@ CREATE TABLE IF NOT EXISTS plan_versions (
 
 CREATE TABLE IF NOT EXISTS plans (
   code TEXT PRIMARY KEY,
-  status TEXT NOT NULL DEFAULT 'draft',
+  name TEXT NOT NULL,
+  description TEXT NOT NULL,
+  current_published_version_id TEXT,
+  draft_version_id TEXT,
   updated_at TEXT NOT NULL
 );
 
