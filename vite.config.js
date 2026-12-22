@@ -21,8 +21,8 @@ function menviloApi() {
 
 export default defineConfig({
   plugins: [react(), menviloApi()],
-  server: { host: true, allowedHosts: true, port: 3000 },
-  preview: { host: true, allowedHosts: true, port: 3000 },
+  server: { host: '127.0.0.1', port: 3000 },
+  preview: { host: '127.0.0.1', port: 3000 },
   build: { outDir: 'dist', sourcemap: false },
   resolve: { alias: { 'node:sqlite': path.join(repoRoot, 'tests/sqlite-shim.js') } },
   test: {
