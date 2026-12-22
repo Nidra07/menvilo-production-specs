@@ -1,7 +1,0 @@
-# P14 — Data Management, Export, Backup and Deletion
-
-**Scope status:** CURRENT PLATFORM OWNER IMPLEMENTATION OR VERIFY EXISTING. Read AGENTS.md, docs/00-SCOPE.md, docs/06-TESTING.md. Do not create a duplicate page if existing. Read only current module and dependency contract.
-- Scoped authorized tenant data export, retention/backup status, restore rehearsal documentation; use existing D1/R2 tooling with local/sandbox backup and checksums. No raw production database exposed to browsers. Restaurant deletion is a separate danger zone: select exact tenant, preview related records, active orders, subscriptions, exports, legal retention/holds and storage references; reauthenticate, type exact restaurant identifier, require reason and explicit destructive confirmation; preserve required audit and financial retention records. Prefer reversible suspension first; actual complete deletion only as explicitly authorized and legally permissible through scoped audited idempotent job. Never delete unrelated tenant, shared templates, platform records or active billing data. Keep deletion status/failures and retry safely; no mass deletion by default.
-- Gate: synthetic tenant purge preview/confirm/deny, shared records and tenant B intact, holds block deletion, backup/export integrity, re-run no duplicate deletion. Never test against real tenants.
-
-Record actual test commands, fixes and PASS/BLOCKED in docs/10-IMPLEMENTATION-LOG.md.
