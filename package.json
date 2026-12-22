@@ -1,0 +1,25 @@
+{
+  "name": "menvilo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Menvilo restaurant platform — multi-tenant guest ordering, restaurant operations and platform owner portal",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node workers/api/src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
