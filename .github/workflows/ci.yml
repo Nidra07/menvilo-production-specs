@@ -20,3 +20,37 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm audit --audit-level=high
+      - name: JavaScript syntax checks
+        run: git ls-files '*.js' -z | xargs -0 -r -n 1 node --check
+      - name: Install browser test runner
+        run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke checks
+        run: |
+          export MENVILO_DB_PATH="$RUNNER_TEMP/browser.sqlite"
+          export MENVILO_SEED_PLATFORM_EMAIL=browser@test.local
+          export MENVILO_SEED_PLATFORM_PASSWORD='SyntheticBrowserTest123!'
+          HOST=127.0.0.1 npm start > "$RUNNER_TEMP/menvilo.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8787/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          import assert from 'node:assert/strict';
+          const browser = await chromium.launch();
+          try {
+            for (const viewport of [{width:390,height:844},{width:1280,height:800}]) {
+              const page = await browser.newPage({viewport});
+              const errors = [];
+              page.on('pageerror', e => errors.push(e.message));
+              for (const route of ['/', '/login', '/platform/login', '/demo']) {
+                const response = await page.goto('http://127.0.0.1:8787'+route);
+                assert.equal(response.status(), 200);
+                await page.locator('#root').locator('>*').first().waitFor();
+                assert.ok((await page.locator('body').innerText()).trim().length > 0);
+              }
+              await page.goto('http://127.0.0.1:8787/platform/');
+              await page.waitForURL('**/platform/login?**');
+              assert.deepEqual(errors, []);
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
